@@ -1,0 +1,620 @@
+/* ReactBits, Framer Motion / Motion.dev & GSAP-ready animation styling */
+
+.scroll-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  pointer-events: none;
+  background: color-mix(in oklch, var(--gold) 22%, transparent);
+  overflow: hidden;
+}
+
+.scroll-garland-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--orange) 38%,
+    var(--gold-light) 70%,
+    var(--primary) 100%
+  );
+  box-shadow: 0 0 12px color-mix(in oklch, var(--gold) 65%, transparent);
+}
+
+/* SplitText & BlurText */
+.rb-split-text {
+  display: inline-block;
+  perspective: 600px;
+}
+
+.rb-split-char {
+  display: inline-block;
+}
+
+.rb-blur-text {
+  display: inline-block;
+}
+
+.rb-blur-line {
+  display: block;
+}
+
+.rb-blur-word {
+  display: inline-block;
+  margin-right: 0.26em;
+}
+
+.rb-blur-word:last-child {
+  margin-right: 0;
+}
+
+/* ShinyText metallic gold sweep */
+.rb-shiny-text {
+  background: linear-gradient(
+    110deg,
+    currentColor 0%,
+    currentColor 34%,
+    var(--gold-light) 50%,
+    currentColor 66%,
+    currentColor 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shinySweep 5.5s linear infinite;
+}
+
+/* GradientText flowing sindoor-saffron-gold */
+.rb-gradient-text {
+  background: linear-gradient(
+    120deg,
+    var(--primary) 0%,
+    var(--orange) 28%,
+    var(--gold) 52%,
+    var(--rani) 76%,
+    var(--primary) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 7s ease-in-out infinite;
+}
+
+/* SpotlightCard interactive radial gold glow */
+.rb-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-color: rgba(217, 155, 38, 0.2);
+}
+
+.rb-spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    280px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color),
+    transparent 68%
+  );
+  z-index: 1;
+}
+
+.rb-spotlight-card:hover::after {
+  opacity: 1;
+}
+
+.rb-tilted-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Shimmer primary button sweep */
+.button-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.button-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 240, 194, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.button-shimmer:hover::before {
+  transform: translateX(120%);
+}
+
+/* Countdown odometer roll */
+.countdown-roll {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 56px;
+  height: 44px;
+  overflow: hidden;
+}
+
+.countdown-roll strong {
+  display: block;
+  grid-area: 1 / 1;
+}
+
+/* Royal Crest Monogram Logo */
+.royal-crest {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.royal-crest > svg {
+  display: block;
+}
+
+.royal-crest-monogram {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.royal-crest-sm .royal-crest-monogram {
+  font-size: 15px;
+}
+
+.royal-crest-sm .royal-crest-monogram i {
+  font-size: 11px;
+  font-style: italic;
+}
+
+.royal-crest-md .royal-crest-monogram {
+  font-size: 27px;
+}
+
+.royal-crest-md .royal-crest-monogram i {
+  font-size: 18px;
+  font-style: italic;
+}
+
+.royal-crest-lg .royal-crest-monogram {
+  font-size: 42px;
+}
+
+.royal-crest-lg .royal-crest-monogram i {
+  font-size: 28px;
+  font-style: italic;
+}
+
+/* Rotating Mandala Halo */
+.mandala-halo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.mandala-ring-outer,
+.mandala-ring-inner {
+  grid-area: 1 / 1;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Shubh Ganesh Banner */
+.shubh-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--primary);
+  font: 19px 'Yatra One', serif;
+  margin-bottom: 20px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--gold) 48%, transparent);
+  background: color-mix(in oklch, var(--ivory) 82%, transparent);
+  box-shadow: 0 4px 18px color-mix(in oklch, var(--gold) 18%, transparent);
+}
+
+/* Paisley corner accents */
+.paisley-corner {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  color: var(--gold);
+  pointer-events: none;
+  opacity: 0.72;
+  z-index: 1;
+}
+
+.section-corner {
+  width: 82px;
+  height: 82px;
+  opacity: 0.42;
+}
+
+.card-corner {
+  width: 44px;
+  height: 44px;
+  opacity: 0.55;
+}
+
+.event-corner {
+  width: 52px;
+  height: 52px;
+  opacity: 0.4;
+}
+
+.arch-corner {
+  width: 46px;
+  height: 46px;
+  z-index: 3;
+  color: var(--gold-light);
+  opacity: 0.85;
+}
+
+.light-corner {
+  color: var(--gold-light);
+  opacity: 0.48;
+}
+
+.paisley-tl {
+  top: 10px;
+  left: 10px;
+}
+
+.paisley-tr {
+  top: 10px;
+  right: 10px;
+}
+
+.paisley-bl {
+  bottom: 10px;
+  left: 10px;
+}
+
+.paisley-br {
+  bottom: 10px;
+  right: 10px;
+}
+
+/* ClickSpark overlay */
+.click-spark-root {
+  position: relative;
+}
+
+.click-spark-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+
+.spark-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+}
+
+.spark-ray {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-left: -3px;
+  margin-top: -3px;
+}
+
+.spark-ray.gold {
+  background: var(--gold-light);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.spark-ray.crimson {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--rani);
+}
+
+/* Pure GPU-composited ambient SVG animations (zero main-thread JS loops) */
+.css-spin-cw {
+  transform-origin: center;
+  animation: spinCW 32s linear infinite;
+}
+
+.css-spin-ccw {
+  transform-origin: center;
+  animation: spinCCW 72s linear infinite;
+}
+
+.mandala-ring-outer.css-spin-cw {
+  animation-duration: 96s;
+}
+
+.crest-petal-ring {
+  transform-origin: 60px 60px;
+  animation: spinCW 54s linear infinite;
+}
+
+.toran-sway-layer {
+  transform-origin: 720px 38px;
+  animation: toranBreeze 7s ease-in-out infinite;
+}
+
+.diya-glow-pulse {
+  transform-origin: 40px 30px;
+  animation: diyaGlow 3.2s ease-in-out infinite;
+}
+
+.diya-flame-flicker {
+  transform-origin: 40px 39px;
+  animation: diyaFlicker 2.4s ease-in-out infinite;
+}
+
+.stamp-float {
+  animation: stampFloat 5s ease-in-out infinite;
+}
+
+.arrow-bob {
+  animation: arrowBob 2.2s ease-in-out infinite;
+}
+
+/* Marigold & Rose Petals */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+  contain: strict;
+}
+
+.petals i {
+  border-radius: 75% 15% 75% 15%;
+  position: absolute;
+  top: -28px;
+  opacity: 0;
+  animation: fallingPetal linear infinite;
+}
+
+.petals i.petal-marigold {
+  background: radial-gradient(circle at 30% 30%, #ffe072, #ef8b17);
+}
+
+.petals i.petal-rose {
+  background: radial-gradient(circle at 30% 30%, #d84b5c, #8e1828);
+}
+
+.petals i.petal-gold {
+  background: radial-gradient(circle at 30% 30%, #fff0bc, #d79a26);
+}
+
+/* Floating golden lantern/diya motes */
+.floating-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  contain: strict;
+}
+
+.floating-motes .mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #eab543 60%, transparent 100%);
+  animation: moteFloat 5.5s ease-in-out infinite;
+}
+
+/* Endless marquee strip */
+.festive-track {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.festive-strip:hover .festive-track {
+  animation-play-state: paused;
+}
+
+.festive-track > span {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 24px;
+  font: 14px 'Yatra One', serif;
+  letter-spacing: 0.5px;
+}
+
+.festive-track svg {
+  width: 20px;
+  color: var(--gold-light);
+}
+
+.festive-track .strip-spark {
+  width: 14px;
+  color: #ffe7a8;
+}
+
+/* Keyframes */
+@keyframes shinySweep {
+  0% {
+    background-position: 140% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes gradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fallingPetal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+  }
+  14% {
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(42px, 390px, 0) rotate(175deg);
+  }
+  88% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-18px, 820px, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes equalize {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes spinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes toranBreeze {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, 1px, 0);
+  }
+}
+
+@keyframes diyaGlow {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes diyaFlicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-1.5deg);
+  }
+  45% {
+    transform: scale(0.96, 1.1) rotate(2deg);
+  }
+  75% {
+    transform: scale(1.03, 0.96) rotate(-1deg);
+  }
+}
+
+@keyframes moteFloat {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0) scale(0.9);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(3px, 8px, 0) scale(1.2);
+    opacity: 0.85;
+  }
+}
+
+@keyframes stampFloat {
+  0%,
+  100% {
+    transform: rotate(10deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(14deg) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes arrowBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes pinPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 11px color-mix(in oklch, var(--primary) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 0%, transparent);
+  }
+}
